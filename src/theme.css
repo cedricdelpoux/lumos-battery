@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: oklch(0.99 0.002 260);
+  --color-foreground: oklch(0.18 0.004 260);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.18 0.004 260);
+  --color-muted: oklch(0.96 0.003 260);
+  --color-muted-foreground: oklch(0.48 0.006 260);
+  --color-border: oklch(0.89 0.004 260);
+  --color-input: oklch(0.89 0.004 260);
+  --color-ring: oklch(0.21 0.006 286);
+  --color-primary: oklch(0.21 0.006 286);
+  --color-primary-foreground: oklch(0.99 0 0);
+  --color-accent: oklch(0.94 0.003 286);
+  --color-accent-foreground: oklch(0.21 0.006 286);
+  --color-destructive: oklch(0.58 0.22 27);
+  --radius: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: oklch(0.21 0.006 260);
+    --color-foreground: oklch(0.96 0.002 260);
+    --color-card: oklch(0.27 0.008 260);
+    --color-card-foreground: oklch(0.96 0.002 260);
+    --color-muted: oklch(0.32 0.008 260);
+    --color-muted-foreground: oklch(0.72 0.006 260);
+    --color-border: oklch(0.4 0.01 260);
+    --color-input: oklch(0.4 0.01 260);
+    --color-ring: oklch(0.87 0.005 286);
+    --color-primary: oklch(0.92 0.004 286);
+    --color-primary-foreground: oklch(0.21 0.006 286);
+    --color-accent: oklch(0.32 0.008 260);
+    --color-accent-foreground: oklch(0.96 0.002 260);
+    --color-destructive: oklch(0.65 0.2 27);
+  }
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-destructive: var(--color-destructive);
+  --radius-theme: var(--radius);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}

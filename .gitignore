@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.idea/
+*.iml
+*.apk
+.env
+*.keystore
+*.jks
+android/local.properties
+coverage/

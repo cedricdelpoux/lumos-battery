@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lumos Battery</string>
+    <string name="title_activity_main">Lumos Battery</string>
+    <string name="package_name">fr.cedricdelpoux.lumosbattery</string>
+    <string name="custom_url_scheme">fr.cedricdelpoux.lumosbattery</string>
+</resources>

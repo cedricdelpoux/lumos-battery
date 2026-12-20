@@ -1,0 +1,69 @@
+{
+  "name": "lumos-battery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Android app that shows the battery level of Lumos Firefly Mini bike lights in a silent notification, read from their Bluetooth adverts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cedricdelpoux/lumos-battery.git"
+  },
+  "homepage": "https://github.com/cedricdelpoux/lumos-battery#readme",
+  "bugs": {
+    "url": "https://github.com/cedricdelpoux/lumos-battery/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/cedricdelpoux"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/cedricdelpoux"
+    },
+    {
+      "type": "thanks.dev",
+      "url": "https://thanks.dev/u/gh/cedricdelpoux"
+    },
+    {
+      "type": "paypal",
+      "url": "https://paypal.me/cedricdelpoux"
+    }
+  ],
+  "author": {
+    "name": "Cédric Delpoux",
+    "email": "cedric.delpoux@gmail.com",
+    "url": "https://cedricdelpoux.fr/en"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "android": "vite build && cap sync android && cd android && ./gradlew assembleDebug",
+    "icons": "node scripts/generate-icons.mjs",
+    "screenshots": "node scripts/screenshots/index.mjs",
+    "install:android": "adb install -r android/app/build/outputs/apk/debug/app-debug.apk"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@tailwindcss/vite": "^4.3.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

@@ -4,18 +4,7 @@ Pull requests are welcome, and thank you for taking the time to help. For bugs a
 
 ## Setup
 
-You need Node.js 22.12 or later, and Android Studio for its JDK and its Android SDK. Create `android/local.properties` with the absolute path of your SDK (this file is ignored by git):
-
-```properties
-sdk.dir=/Users/you/Library/Android/sdk
-```
-
-Then point `JAVA_HOME` to the JDK bundled with Android Studio and install the dependencies:
-
-```shell
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-npm install
-```
+The prerequisites, the build and the installation on a phone are in [docs/build.md](docs/build.md).
 
 ## Commands
 
@@ -26,17 +15,13 @@ npm run install:android  # adb install of the debug APK
 npm run icons            # regenerate the notification icons and the launcher icons (from resources/icon.svg)
 ```
 
-The dev server is pinned to port 5106. In a browser there is no native platform, so the UI only shows a notice: the Bluetooth features need a real Android device. After `npm run install:android`, launch the app with `adb shell am start -n fr.cedricdelpoux.lumosbattery/.MainActivity`.
+The dev server is pinned to port 5106. In a browser there is no native platform, so the UI only shows a notice: the Bluetooth features need a real Android device.
 
-The raw adverts received by the app are journaled for debugging. You can pull the journal with:
-
-```shell
-adb shell run-as fr.cedricdelpoux.lumosbattery cat files/adverts.csv
-```
+The raw adverts received by the app are journaled for debugging, see the [advert journal](docs/how-it-works.md#advert-journal).
 
 ## Rules for the lights
 
-The app must stay read-only towards the lights. Please never write to them, and never connect to a light: a GATT connection switches it off a few seconds later. The battery level comes from the Bluetooth adverts only, as described in the [advert protocol](README.md#advert-protocol-firmware-v167).
+The app must stay read-only towards the lights. Please never write to them, and never connect to a light: a GATT connection switches it off a few seconds later. The battery level comes from the Bluetooth adverts only, as described in the [advert protocol](docs/advert-protocol.md).
 
 ## Commit messages
 

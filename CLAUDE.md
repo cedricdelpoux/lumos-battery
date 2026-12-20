@@ -1,6 +1,6 @@
 # lumos-battery
 
-Capacitor 8 Android app (Vite + React + Tailwind web UI, Kotlin native code). See README.md.
+Capacitor 8 Android app (Vite + React + Tailwind web UI, Kotlin native code). See README.md and docs/.
 
 - The dev server runs on http://localhost:5106.
 - Build: `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"` then `npm run android` (vite build, cap sync, gradle assembleDebug). `android/local.properties` needs `sdk.dir`.
@@ -17,7 +17,7 @@ Capacitor 8 Android app (Vite + React + Tailwind web UI, Kotlin native code). Se
   - `forget({address})` -> removes the light from the store and refreshes the report notification when shown (it comes back if detected again).
   - event `lightsChanged` -> emitted on every `LightStore` change.
 - The app must stay read-only towards the lights: never write to them.
-- The app must never connect to a light: a GATT connection switches the light off a few seconds later, and its standard Battery characteristic is stuck at 100 anyway. The level comes from the BLE adverts (see "Advert protocol" in README.md): manufacturer data company `0x0F04`, payload `type cc netid(4) flag 06 [param]`, and when `type == 0x03` the last byte (index 8) is the battery percent, sent about every 78 s. `LumosAdvert.batteryLevel` parses it; `ScanReceiver` calls `LightStore.saveLevels`. `readAt` means "level received at".
+- The app must never connect to a light: a GATT connection switches the light off a few seconds later, and its standard Battery characteristic is stuck at 100 anyway. The level comes from the BLE adverts (see docs/advert-protocol.md): manufacturer data company `0x0F04`, payload `type cc netid(4) flag 06 [param]`, and when `type == 0x03` the last byte (index 8) is the battery percent, sent about every 78 s. `LumosAdvert.batteryLevel` parses it; `ScanReceiver` calls `LightStore.saveLevels`. `readAt` means "level received at".
 - `AdvertJournal` appends `isoTime,epochMs,address,rssi,name,scanRecordHex` to `filesDir/adverts.csv` (deduplicated per address, 60 s repeat, rotated at 5 MB to `adverts.1.csv`) for debugging. Pull it with `adb shell run-as fr.cedricdelpoux.lumosbattery cat files/adverts.csv`.
 - UI text is English; code, comments and docs are English.
 - Icons: Phosphor only (`react-icons/pi`): Fill for battery icons, regular (outline) for the others. After changing the notification icons run `npm run icons`; `resources/icon.svg` is the single icon source: `npm run icons` generates the adaptive foreground, monochrome, background colour and legacy PNGs from it, and the README uses it as logo.

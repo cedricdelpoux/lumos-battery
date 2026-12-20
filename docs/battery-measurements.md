@@ -1,7 +1,7 @@
 # Battery measurements
 
 These measurements were taken on 2026-12-19 with Lumos Firefly Mini lights on firmware V1.67, by reading the battery
-level from their adverts (see "Advert protocol" in the README). Each light sends its level about every 78 s, so every
+level from their adverts (see the [advert protocol](advert-protocol.md)). Each light sends its level about every 78 s, so every
 figure below comes from 19 to 26 readings per mode.
 
 ## How the level was found
